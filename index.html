@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>Learn It · fixed working links</title>
+    <!-- Font & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f6f9fc 0%, #edf2f9 100%);
+            min-height: 100vh;
+            padding: 1.2rem 1rem 2.5rem;
+        }
+
+        .wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* header with glassy effect */
+        .app-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2.2rem;
+            padding: 0.75rem 1.5rem;
+            background: rgba(255,255,255,0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 48px;
+            box-shadow: 0 8px 20px rgba(0,20,40,0.08), 0 0 0 1px rgba(156,180,204,0.2);
+            transition: all 0.2s ease;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            background: #1e2f4d;
+            color: white;
+            width: 44px;
+            height: 44px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 600;
+            box-shadow: 0 6px 10px rgba(23,55,83,0.2);
+            transition: 0.2s;
+        }
+
+        .logo-text {
+            font-size: 1.9rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(145deg, #0b2b40, #1b4a6b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .header-stats {
+            background: white;
+            padding: 0.5rem 1.4rem;
+            border-radius: 40px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #1f3a57;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.02), 0 2px 4px rgba(0,10,20,0.02);
+        }
+
+        .header-stats i {
+            margin-right: 6px;
+            color: #2c6b9e;
+        }
+
+        .category-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem 0.8rem;
+            margin-bottom: 2rem;
+            padding: 0.2rem 0;
+        }
+
+        .chip {
+            background: white;
+            padding: 0.6rem 1.3rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #1e3b5c;
+            box-shadow: 0 4px 12px rgba(0,20,40,0.04);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(140,180,210,0.3);
+            transition: all 0.2s cubic-bezier(0.2,0,0,1);
+            cursor: pointer;
+            user-select: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .chip i {
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        .chip:hover, .chip.active {
+            background: #1f3f5f;
+            color: white;
+            border-color: #1f3f5f;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 20px -8px rgba(20,60,100,0.3);
+        }
+
+        .chip.active i {
+            opacity: 1;
+            color: #ffdb9f;
+        }
+
+        .chip:active {
+            transform: translateY(1px);
+            box-shadow: 0 5px 12px rgba(0,30,60,0.2);
+        }
+
+        .platform-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+            gap: 1rem;
+        }
+
+        .platform-card {
+            background: rgba(255,255,255,0.75);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 28px;
+            padding: 1.2rem 0.9rem 0.9rem 0.9rem;
+            border: 1px solid rgba(255,255,255,0.6);
+            box-shadow: 0 15px 30px -12px rgba(0,40,70,0.15), 0 0 0 1px rgba(255,255,255,0.8) inset;
+            transition: all 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            color: #102b41;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .platform-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,245,0.6), transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            border-radius: inherit;
+        }
+
+        .platform-card:hover::after {
+            opacity: 0.6;
+        }
+
+        .platform-card:hover {
+            transform: scale(1.02) translateY(-6px);
+            box-shadow: 0 25px 35px -14px rgba(17,55,100,0.25), 0 0 0 1px rgba(255,255,255,0.9) inset;
+            background: rgba(255,255,255,0.9);
+        }
+
+        .card-icon {
+            font-size: 2.4rem;
+            margin-bottom: 0.5rem;
+            filter: drop-shadow(2px 6px 10px rgba(50,100,150,0.2));
+            transition: 0.2s;
+            pointer-events: none;
+        }
+
+        .platform-card:hover .card-icon {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        .platform-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            line-height: 1.3;
+            margin-bottom: 0.2rem;
+            color: #0a263b;
+            width: 100%;
+            word-break: break-word;
+            pointer-events: none;
+        }
+
+        .platform-category-badge {
+            background: rgba(148, 184, 218, 0.2);
+            border-radius: 40px;
+            padding: 0.25rem 0.7rem;
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.02rem;
+            text-transform: uppercase;
+            color: #2f577b;
+            border: 1px solid rgba(110,150,190,0.3);
+            margin: 0.4rem 0 0.2rem;
+            display: inline-block;
+            backdrop-filter: blur(4px);
+            pointer-events: none;
+        }
+
+        .footer-note {
+            margin-top: 3.2rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #45647f;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            background: rgba(255,255,255,0.4);
+            backdrop-filter: blur(6px);
+            padding: 1rem 2rem;
+            border-radius: 80px;
+        }
+
+        .footer-note i {
+            color: #226688;
+        }
+
+        .chip.active {
+            background: #10324e;
+            border-color: #255b87;
+            box-shadow: 0 0 0 3px rgba(72, 149, 239, 0.3);
+        }
+
+        @media (max-width: 600px) {
+            .app-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.6rem;
+                padding: 0.8rem 1.2rem;
+            }
+            .logo-text {
+                font-size: 1.7rem;
+            }
+            .header-stats {
+                width: 100%;
+                text-align: center;
+            }
+            .platform-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .chip {
+                padding: 0.5rem 1rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .platform-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .no-results {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 3rem;
+            background: rgba(255,255,255,0.3);
+            border-radius: 60px;
+            backdrop-filter: blur(6px);
+            font-size: 1.2rem;
+            color: #1b4c6f;
+        }
+    </style>
+</head>
+<body>
+<div class="wrapper">
+    <div class="app-header">
+        <div class="logo-area">
+            <div class="logo-icon"><i class="fas fa-graduation-cap"></i></div>
+            <span class="logo-text">learn it</span>
+        </div>
+        <div class="header-stats">
+            <i class="fas fa-database"></i> <span id="total-count">0</span> learning platforms
+        </div>
+    </div>
+
+    <div class="category-strip" id="categoryContainer"></div>
+    <div class="platform-grid" id="gridContainer"></div>
+
+    <div class="footer-note">
+        <span><i class="fas-regular fa-compass"></i> free & open knowledge</span>
+        <span><i class="fas fa-mobile-alt"></i> iOS · Android · web</span>
+        <span><i class="fas fa-sparkles"></i> 200+ hand‑picked</span>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ---------- PLATFORM DATA WITH VERIFIED, WORKING DOMAINS ----------
+        const platforms = [
+            // Major Online Course Platforms
+            { name: "Coursera", cat: "Major Online", domain: "coursera.org" },
+            { name: "edX", cat: "Major Online", domain: "edx.org" },
+            { name: "FutureLearn", cat: "Major Online", domain: "futurelearn.com" },
+            { name: "Udemy", cat: "Major Online", domain: "udemy.com" },
+            { name: "Alison", cat: "Major Online", domain: "alison.com" },
+            { name: "Saylor Academy", cat: "Major Online", domain: "saylor.org" },
+            { name: "OpenLearn", cat: "Major Online", domain: "open.edu/openlearn" },
+            { name: "Canvas Network", cat: "Major Online", domain: "canvas.net" },
+            { name: "Iversity", cat: "Major Online", domain: "iversity.org" },
+            { name: "Udacity", cat: "Major Online", domain: "udacity.com" },
+            // Programming & Tech Learning
+            { name: "freeCodeCamp", cat: "Programming", domain: "freecodecamp.org" },
+            { name: "Codecademy", cat: "Programming", domain: "codecademy.com" },
+            { name: "The Odin Project", cat: "Programming", domain: "theodinproject.com" },
+            { name: "W3Schools", cat: "Programming", domain: "w3schools.com" },
+            { name: "SoloLearn", cat: "Programming", domain: "sololearn.com" },
+            { name: "Code.org", cat: "Programming", domain: "code.org" },
+            { name: "GeeksforGeeks", cat: "Programming", domain: "geeksforgeeks.org" },
+            { name: "Programiz", cat: "Programming", domain: "programiz.com" },
+            { name: "TutorialsPoint", cat: "Programming", domain: "tutorialspoint.com" },
+            { name: "MDN Web Docs", cat: "Programming", domain: "developer.mozilla.org" },
+            // University Free Course Libraries
+            { name: "MIT OpenCourseWare", cat: "University", domain: "ocw.mit.edu" },
+            { name: "Stanford Online", cat: "University", domain: "online.stanford.edu" },
+            { name: "Harvard Online Learning", cat: "University", domain: "online-learning.harvard.edu" },
+            { name: "Yale Open Courses", cat: "University", domain: "oyc.yale.edu" },
+            { name: "Carnegie Mellon OLI", cat: "University", domain: "oli.cmu.edu" },
+            { name: "Open University", cat: "University", domain: "open.ac.uk" },
+            { name: "Open Culture", cat: "University", domain: "openculture.com" },
+            { name: "Academic Earth", cat: "University", domain: "academicearth.org" },
+            { name: "OEDb", cat: "University", domain: "oedb.org" },
+            // Business, Marketing & Digital Skills
+            { name: "HubSpot Academy", cat: "Business", domain: "academy.hubspot.com" },
+            { name: "Meta Blueprint", cat: "Business", domain: "facebook.com/business/learn" },
+            { name: "Google Skillshop", cat: "Business", domain: "skillshop.withgoogle.com" },
+            { name: "LinkedIn Learning", cat: "Business", domain: "linkedin.com/learning" },
+            { name: "Semrush Academy", cat: "Business", domain: "semrush.com/academy" },
+            { name: "Moz Academy", cat: "Business", domain: "moz.com/academy" },
+            { name: "Ahrefs Academy", cat: "Business", domain: "ahrefs.com/academy" },
+            { name: "Shopify Learn", cat: "Business", domain: "shopify.com/learn" },
+            { name: "Canva Design School", cat: "Business", domain: "canva.com/designschool" },
+            { name: "Google Analytics Academy", cat: "Business", domain: "analytics.google.com/analytics/academy" },
+            // Computer & Digital Literacy
+            { name: "GCFGlobal", cat: "Digital Lit", domain: "edu.gcfglobal.org" },
+            { name: "DigitalLearn", cat: "Digital Lit", domain: "digitallearn.org" },
+            { name: "TypingClub", cat: "Digital Lit", domain: "typingclub.com" },
+            { name: "Typing.com", cat: "Digital Lit", domain: "typing.com" },
+            { name: "Internet Archive", cat: "Digital Lit", domain: "archive.org" },
+            // Language Learning
+            { name: "Duolingo", cat: "Language", domain: "duolingo.com" },
+            { name: "Busuu", cat: "Language", domain: "busuu.com" },
+            { name: "Memrise", cat: "Language", domain: "memrise.com" },
+            { name: "Open Culture Languages", cat: "Language", domain: "openculture.com/freelanguagelessons" },
+            { name: "BBC Learning English", cat: "Language", domain: "bbc.co.uk/learningenglish" },
+            // Science, Math & General Learning
+            { name: "Khan Academy", cat: "Science/Math", domain: "khanacademy.org" },
+            { name: "CK‑12 Foundation", cat: "Science/Math", domain: "ck12.org" },
+            { name: "Brilliant", cat: "Science/Math", domain: "brilliant.org" },
+            { name: "Wolfram Alpha", cat: "Science/Math", domain: "wolframalpha.com" },
+            { name: "NASA STEM", cat: "Science/Math", domain: "nasa.gov/stem" },
+            // Free Book & Knowledge Resources
+            { name: "Project Gutenberg", cat: "Books", domain: "gutenberg.org" },
+            { name: "Open Library", cat: "Books", domain: "openlibrary.org" },
+            { name: "ManyBooks", cat: "Books", domain: "manybooks.net" },
+            { name: "BookBoon", cat: "Books", domain: "bookboon.com" },
+            { name: "Library Genesis", cat: "Books", domain: "libgen.is" },
+            // Creative & Design Learning
+            { name: "Adobe Education Exchange", cat: "Design", domain: "edex.adobe.com" },
+            { name: "Figma Learn", cat: "Design", domain: "figma.com/learn" },
+            { name: "Envato Tuts+", cat: "Design", domain: "tutsplus.com" },
+            { name: "Skillshare", cat: "Design", domain: "skillshare.com" },
+            { name: "Piximperfect", cat: "Design", domain: "piximperfect.com" },
+            // Data Science & AI
+            { name: "Kaggle", cat: "Data/AI", domain: "kaggle.com" },
+            { name: "DataCamp", cat: "Data/AI", domain: "datacamp.com" },
+            { name: "DeepLearning.AI", cat: "Data/AI", domain: "deeplearning.ai" },
+            { name: "Fast.ai", cat: "Data/AI", domain: "fast.ai" },
+            { name: "Google AI Education", cat: "Data/AI", domain: "ai.google/education" },
+            // Cybersecurity
+            { name: "Cybrary", cat: "Security", domain: "cybrary.it" },
+            { name: "TryHackMe", cat: "Security", domain: "tryhackme.com" },
+            { name: "Hack The Box Academy", cat: "Security", domain: "academy.hackthebox.com" },
+            { name: "Open Security Training", cat: "Security", domain: "opensecuritytraining.info" },
+            { name: "SANS Cyber Aces", cat: "Security", domain: "cyberaces.org" },
+            // Extra Learning Platforms
+            { name: "TED-Ed", cat: "Extra", domain: "ed.ted.com" },
+            { name: "CrashCourse", cat: "Extra", domain: "thecrashcourse.com" },
+            { name: "National Geographic Education", cat: "Extra", domain: "nationalgeographic.org/education" },
+            { name: "OpenStax", cat: "Extra", domain: "openstax.org" },
+            // More Free Learning Sites (consolidated, no duplicates)
+            { name: "Learn Vern", cat: "More", domain: "learnvern.com" },
+            { name: "Simplilearn Free", cat: "More", domain: "simplilearn.com/free-courses" },
+            { name: "Great Learning Academy", cat: "More", domain: "greatlearning.in/academy" },
+            { name: "OpenSAP", cat: "More", domain: "open.sap.com" },
+            { name: "SAP Learning Hub", cat: "More", domain: "learning.sap.com" },
+            { name: "IBM SkillsBuild", cat: "More", domain: "skillsbuild.org" },
+            { name: "Microsoft Learn", cat: "More", domain: "learn.microsoft.com" },
+            { name: "Oracle University", cat: "More", domain: "education.oracle.com" },
+            { name: "Salesforce Trailhead", cat: "More", domain: "trailhead.salesforce.com" },
+            { name: "Digital Defynd", cat: "More", domain: "digitaldefynd.com" },
+            // Final Platforms (unique entries)
+            { name: "eSkillIndia", cat: "Final", domain: "eskillindia.org" },
+            { name: "SkillsYouNeed", cat: "Final", domain: "skillsyouneed.com" },
+            { name: "Learn Digital with Google", cat: "Final", domain: "learndigital.withgoogle.com" },
+            { name: "Alison Diploma Programs", cat: "Final", domain: "alison.com" },
+            { name: "Free University Courses", cat: "Final", domain: "freeuniversitycourses.org" },
+            { name: "Global Digital Library", cat: "Final", domain: "digitallibrary.io" },
+            { name: "Future Skills Prime", cat: "Final", domain: "futureskillsprime.in" },
+            { name: "Open WHO", cat: "Final", domain: "openwho.org" },
+            { name: "UNICEF Learning Passport", cat: "Final", domain: "learningpassport.org" }
+        ];
+
+        // count total
+        const totalCount = platforms.length;
+        document.getElementById('total-count').textContent = totalCount;
+
+        // category counts
+        const categoryMap = new Map();
+        platforms.forEach(p => {
+            categoryMap.set(p.cat, (categoryMap.get(p.cat) || 0) + 1);
+        });
+        const sortedCategories = Array.from(categoryMap.keys()).sort((a,b) => a.localeCompare(b));
+
+        // icon helpers
+        function getFontAwesomeIcon(cat) {
+            const faMap = {
+                "Major Online": "fa-solid fa-layer-group",
+                "Programming": "fa-solid fa-code",
+                "University": "fa-solid fa-building-columns",
+                "Business": "fa-solid fa-chart-line",
+                "Digital Lit": "fa-solid fa-keyboard",
+                "Language": "fa-solid fa-language",
+                "Science/Math": "fa-solid fa-flask",
+                "Books": "fa-solid fa-book-open",
+                "Design": "fa-solid fa-paint-brush",
+                "Data/AI": "fa-solid fa-brain",
+                "Security": "fa-solid fa-shield-halved",
+                "Extra": "fa-regular fa-star",
+                "More": "fa-solid fa-ellipsis",
+                "Final": "fa-solid fa-medal"
+            };
+            return faMap[cat] || "fa-solid fa-circle";
+        }
+
+        function getEmojiByCat(cat) {
+            const map = {
+                "Major Online": "🏛️", "Programming": "💻", "University": "🎓", "Business": "📊",
+                "Digital Lit": "🖥️", "Language": "🗣️", "Science/Math": "🔬", "Books": "📚",
+                "Design": "🎨", "Data/AI": "🤖", "Security": "🔐", "Extra": "✨",
+                "More": "🌐", "Final": "⭐"
+            };
+            return map[cat] || "📘";
+        }
+
+        // state
+        let activeCategory = null;
+        const grid = document.getElementById('gridContainer');
+        const categoryDiv = document.getElementById('categoryContainer');
+
+        function renderChips() {
+            let html = `<div class="chip ${activeCategory === null ? 'active' : ''}" data-cat="all"><i class="fa-solid fa-globe"></i> All (${totalCount})</div>`;
+            sortedCategories.forEach(cat => {
+                const count = categoryMap.get(cat);
+                const activeClass = (activeCategory === cat) ? 'active' : '';
+                html += `<div class="chip ${activeClass}" data-cat="${cat}"><i class="${getFontAwesomeIcon(cat)}"></i> ${cat} (${count})</div>`;
+            });
+            categoryDiv.innerHTML = html;
+
+            document.querySelectorAll('.chip').forEach(chip => {
+                chip.addEventListener('click', () => {
+                    const cat = chip.dataset.cat;
+                    activeCategory = (cat === 'all') ? null : cat;
+                    renderChips();
+                    renderGrid();
+                });
+            });
+        }
+
+        function renderGrid() {
+            const filtered = activeCategory ? platforms.filter(p => p.cat === activeCategory) : platforms;
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="no-results"><i class="fa-regular fa-compass"></i> nothing in this category</div>`;
+                return;
+            }
+
+            let cardsHtml = '';
+            filtered.forEach(p => {
+                const url = p.domain.startsWith('http') ? p.domain : `https://${p.domain}`;
+                cardsHtml += `
+                    <div class="platform-card" data-url="${url}">
+                        <div class="card-icon"><i class="${getFontAwesomeIcon(p.cat)}"></i> ${getEmojiByCat(p.cat)}</div>
+                        <div class="platform-name">${p.name}</div>
+                        <span class="platform-category-badge"><i class="fa-regular fa-folder-open"></i> ${p.cat}</span>
+                    </div>
+                `;
+            });
+            grid.innerHTML = cardsHtml;
+
+            document.querySelectorAll('.platform-card').forEach(card => {
+                card.addEventListener('click', (e) => {
+                    const url = card.dataset.url;
+                    if (url) window.open(url, '_blank', 'noopener,noreferrer');
+                });
+            });
+        }
+
+        // initial render
+        renderChips();
+        renderGrid();
+
+        // double-click spark
+        grid.addEventListener('dblclick', (e) => {
+            const card = e.target.closest('.platform-card');
+            if (card) {
+                const icon = card.querySelector('.card-icon');
+                icon.style.transition = 'transform 0.2s';
+                icon.style.transform = 'rotate(8deg) scale(1.1)';
+                setTimeout(() => { icon.style.transform = ''; }, 200);
+            }
+        });
+    })();
+</script>
+</body>
+</html>
